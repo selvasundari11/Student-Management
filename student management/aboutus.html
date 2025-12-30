@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprehensive student management system</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    .about-section {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+        padding: 60px 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      
+      .main-title {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 40px;
+        color: #333;
+      }
+      
+      .about-container {
+        display: flex;
+        gap: 50px;
+        align-items: flex-start;
+      }
+      
+      /* Image Slider Logic */
+      .image-slider {
+        flex: 0 0 350px; /* Fixed width for the image part */
+        height: 500px;
+        overflow: hidden;
+        border-radius: 4px;
+      }
+      
+      .slider-wrapper {
+        display: flex;
+        width: 200%; /* Two images side by side */
+        height: 100%;
+        animation: slideAnimation 8s infinite ease-in-out;
+      }
+      
+      .slide {
+        width: 50%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      /* Text Content Logic */
+      .content-side {
+        flex: 1;
+        color: #333;
+        line-height: 1.6;
+      }
+      
+      .intro-text {
+        margin-bottom: 30px;
+        font-size: 1.05rem;
+      }
+      
+      .sub-title {
+        color: #0055ff;
+        font-size: 1.2rem;
+        margin: 25px 0 10px 0;
+      }
+      
+      /* Keyframes for the Image Swap */
+      @keyframes slideAnimation {
+        0%, 45% { transform: translateX(0); }       /* Show Image 1 */
+        50%, 95% { transform: translateX(-50%); }   /* Show Image 2 */
+        100% { transform: translateX(0); }          /* Loop back to 1 */
+      }
+      
+      /* Responsive Adjustments */
+      @media (max-width: 850px) {
+        .about-container {
+          flex-direction: column;
+          align-items: center;
+        }
+        .image-slider {
+          width: 100%;
+          max-width: 400px;
+          height: 400px;
+        }
+      }
+/* ADD THIS TO YOUR STYLE TAG */
+.icon-group {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  margin: 0 15px;
+}
+
+.notification-dropdown {
+  display: none; /* Hidden by default */
+  position: absolute;
+  top: 50px;    /* Positions it below the bell */
+  right: -100px; /* Adjust this so it centers under the bell */
+  background-color: white !important;
+  min-width: 300px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  z-index: 9999; /* Higher than everything else */
+  padding: 15px;
+}
+
+/* This is the key: when the class 'show' is added, we change display */
+.notification-dropdown.show {
+  display: block !important;
+}
+
+/* Optional: Add a small triangle pointing up to the bell */
+.notification-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: 110px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid white;
+}
+</style>
+</head>
+<body>
+  <!-- Top blue bar -->
+  <div class="top-bar">
+    Comprehensive student management system
+  </div>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="nav-container">
+        <div class="brand">
+            <a href="#" class="brand-logo">
+              <img src="images/1.png" alt="Edu manage logo">
+            </a>
+            <div class="brand-text">
+              <div>Edu manage</div>
+            </div>
+          </div>
+          
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="course.html">Course</a></li>
+          <li><a href="sessions.html">Sessions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+        </ul>
+       
+        
+          <div class="header-actions" id="headerActions" >
+            <div class="icon-group" id="bellContainer">
+              <i class="fas fa-bell notification-bell"></i>
+              <div class="notification-dropdown" id="notificationDropdown">
+                  <div class="alert alert-warning">
+                      <strong>Your attendance has fallen below 75%.</strong> Please attend upcoming classes regularly.
+                  </div>
+                  <div class="alert alert-info">
+                      <em>Cultural Fest 2025 registrations are now open till Nov 10th.</em>
+                  </div>
+              </div>
+              
+              <div class="bell-dot"></div> </div>
+              <a href="contactus.html" style="text-decoration: none; color: inherit;">
+                <i class="fas fa-comment-alt contact-icon"></i>
+              </a>
+            <div class="profile-container">
+              <img src="images/4.png" alt="Profile" class="header-profile-img">
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-overlay" id="modalOverlay">
+          <div class="modal-bg-images">
+            <img src="images/5.png" id="bgImg1">
+            <img src="images/12.png" id="bgImg2" style="opacity: 0;">
+          </div>
+        
+          <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Register Free !</h2>
+            
+            <form>
+              <input type="email" class="reg-input" placeholder="Enter your e-mail">
+              <input type="password" class="reg-input" placeholder="Password">
+              
+              <div class="form-row">
+                <button type="button" class="login-btn">Login</button>
+                <a href="#" class="forgot-pwd">Forget your password?</a>
+              </div>
+              
+              <div class="divider"><span>Sign Up Using</span></div>
+              
+              <div class="social-group">
+                <i class="fab fa-google"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+              </div>
+              
+              <p class="signup-text">
+                Don't have an account? <a href="#">Create New Account</a>
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+<section class="about-section">
+    <h2 class="main-title">About us</h2>
+    
+    <div class="about-container">
+      <div class="image-slider">
+        <div class="slider-wrapper">
+          <img src="images/12.png" alt="Meeting 1" class="slide">
+          <img src="images/17.png" alt="Meeting 2" class="slide">
+        </div>
+      </div>
+  
+      <div class="content-side">
+        <p class="intro-text">
+          At EduTrack, we believe in simplifying education through smart technology. 
+          Our goal is to empower schools, colleges, and training institutes with a single 
+          platform that makes managing students, teachers, and academic data effortless.
+        </p>
+  
+        <div class="mission-vision">
+          <h3 class="sub-title">Our Mission :</h3>
+          <p>To empower institutions with intelligent digital tools that enhance productivity, transparency, and collaboration across the entire education system.</p>
+  
+          <h3 class="sub-title">Our Vision :</h3>
+          <p>To become the most trusted student management solution that connects educators, learners, and parents seamlessly through technology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-container">
+      
+      <div class="footer-brand">
+        <div class="logo-circle">
+          <img src="images/1.png" alt="EduManage Logo">
+        </div>
+        <h2>EduManage</h2>
+        <p>Modern student management system for educational institutions.</p>
+      </div>
+  
+      <div class="footer-column">
+        <h3>Home</h3>
+        <ul>
+          <li><a href="#">Dashboard</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Event</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-column">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-social">
+        <h3>Follow Us On :</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-google"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+  
+    </div>
+  
+    <div class="footer-bottom">
+      <p>&copy; 2025 EduManage. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <script>
+   
+      // 1. Define all elements first
+      const bellIcon = document.querySelector('.notification-bell');
+      const notifyDropdown = document.getElementById('notificationDropdown');
+      const modal = document.getElementById('modalOverlay');
+      const loginBtn = document.querySelector('.login-btn');
+      const headerActions = document.getElementById('headerActions');
+      const openBtn = document.getElementById('regBtn'); // Ensure your 'Register Free' button has id="regBtn"
+    
+      // 2. Logic to Show Header Actions (Bell/Profile) after Login
+      if (loginBtn) {
+        loginBtn.addEventListener('click', () => {
+          modal.style.display = 'none';
+          if (openBtn) openBtn.style.display = 'none';
+          headerActions.style.display = 'flex'; 
+        });
+      }
+    
+      // 3. Notification Toggle Logic
+      if (bellIcon) {
+        bellIcon.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation(); // Stops the click from reaching the 'window' listener below
+          notifyDropdown.classList.toggle('show');
+          console.log("Dropdown toggled");
+        });
+      }
+    
+      // 4. Global Click Listener (To close things when clicking away)
+      window.addEventListener('click', function(e) {
+        // Close dropdown if clicking outside of the bell and the menu
+        if (notifyDropdown && notifyDropdown.classList.contains('show')) {
+          if (!notifyDropdown.contains(e.target) && !bellIcon.contains(e.target)) {
+            notifyDropdown.classList.remove('show');
+          }
+        }
+        
+        // Close modal if clicking outside
+        if (e.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+      // 1. Select the elements
+  const profileImg = document.querySelector('.header-profile-img');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const closeModal = document.getElementById('closeModal');
+
+  // 2. Add Click Event to Profile Image
+  if (profileImg) {
+    profileImg.addEventListener('click', () => {
+      // Show the modal
+      modalOverlay.style.display = 'flex';
+      console.log("Profile clicked - Modal opened");
+    });
+  }
+
+  // 3. Ensure the close button still works
+  if (closeModal) {
+    closeModal.addEventListener('click', () => {
+      modalOverlay.style.display = 'none';
+    });
+  }
+
+  // 4. Close if clicking outside the modal content
+  window.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+      modalOverlay.style.display = 'none';
+    }
+  });
+    
+  </script>
+  </body>
+  </html>
+  

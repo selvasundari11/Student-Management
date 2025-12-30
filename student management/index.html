@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprehensive student management system</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Top blue bar -->
+  <div class="top-bar">
+    Comprehensive student management system
+  </div>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="nav-container">
+        <div class="brand">
+            <a href="#" class="brand-logo">
+              <img src="images/1.png" alt="Edu manage logo">
+            </a>
+            <div class="brand-text">
+              <div>Edu manage</div>
+            </div>
+          </div>
+          
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="course.html">Course</a></li>
+          <li><a href="sessions.html">Sessions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+        </ul>
+
+       
+          <button class="btn-primary" id="regBtn">Register Free</button>
+          <div class="header-actions" id="headerActions" style="display: none;">
+            <div class="icon-group">
+              <i class="fas fa-bell notification-bell"></i>
+              <div class="notification-dropdown" id="notificationDropdown">
+                  <div class="alert alert-warning">
+                      <strong>Your attendance has fallen below 75%.</strong> Please attend upcoming classes regularly.
+                  </div>
+                  <div class="alert alert-info">
+                      <em>Cultural Fest 2025 registrations are now open till Nov 10th.</em>
+                  </div>
+              </div>
+              
+              <div class="bell-dot"></div> </div>
+              <a href="contactus.html" style="text-decoration: none; color: inherit;">
+                <i class="fas fa-comment-alt contact-icon"></i>
+              </a>
+            <div class="profile-container">
+              <img src="images/4.png" alt="Profile" class="header-profile-img">
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-overlay" id="modalOverlay">
+          <div class="modal-bg-images">
+            <img src="images/5.png" id="bgImg1">
+            <img src="images/12.png" id="bgImg2" style="opacity: 0;">
+          </div>
+        
+          <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Register Free !</h2>
+            
+            <form>
+              <input type="email" class="reg-input" placeholder="Enter your e-mail">
+              <input type="password" class="reg-input" placeholder="Password">
+              
+              <div class="form-row">
+                <button type="button" class="login-btn">Login</button>
+                <a href="#" class="forgot-pwd">Forget your password?</a>
+              </div>
+              
+              <div class="divider"><span>Sign Up Using</span></div>
+              
+              <div class="social-group">
+                <i class="fab fa-google"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+              </div>
+              
+              <p class="signup-text">
+                Don't have an account? <a href="#">Create New Account</a>
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-top-heading">
+        The #1 Platform for Modern Schools
+      </h1>
+
+      <div class="hero-search-wrapper">
+        <div class="hero-search">
+          <input
+            type="text"
+            placeholder="Search Information"
+            aria-label="Search Information"
+          />
+          <span class="hero-search-icon">&#128269;</span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-left">
+          <h2>Streamline Your School Management</h2>
+          <p>
+            EduFlow provides an all‑in‑one solution to manage student data, track
+            academic progress, and enhance communication between teachers, students,
+            and parents.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn-primary">Go to Dashboard Now</button>
+            <button class="btn-outline">
+              Enquiry <span class="arrow">&#8594;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="hero-image-placeholder">
+              <!-- Add your two images here -->
+              <img
+                src="images/0.png"
+                alt="Happy student 1"
+                class="hero-slide active"
+              />
+              <img
+                src="images/5.png"
+                alt="Happy student 2"
+                class="hero-slide"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="features-section">
+    <h2>Powerful Features</h2>
+    <p>Everything you need to manage your institution effectively</p>
+  
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="icon">👤</div>
+        <h3>Student Management</h3>
+        <p>Easily manage student profiles, enrollment, and personal information in one centralized system.</p>
+      </div>
+  
+      <div class="feature-box">
+        <div class="icon">📘</div>
+        <h3>Course Administration</h3>
+        <p>Create and manage courses, assign instructors, and track curriculum progress effortlessly.</p>
+      </div>
+  
+      <div class="feature-box">
+        <div class="icon">📊</div>
+        <h3>Performance Analytics</h3>
+        <p>Track student performance with detailed analytics and comprehensive reporting tools.</p>
+      </div>
+  
+      <div class="feature-box">
+        <div class="icon">⏱️</div>
+        <h3>Attendance Tracking</h3>
+        <p>Monitor student attendance with real-time tracking and automated notifications.</p>
+      </div>
+  
+      <div class="feature-box">
+        <div class="icon">🛡️</div>
+        <h3>Secure & Reliable</h3>
+        <p>Enterprise-grade security ensures your data is always protected and accessible.</p>
+      </div>
+  
+      <div class="feature-box">
+        <div class="icon">🎓</div>
+        <h3>Grade Management</h3>
+        <p>Streamline grading processes with automated calculations and easy grade distribution.</p>
+      </div>
+    </div>
+  </section>
+  <div class="dashboard-container">
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">6</div>
+        <div class="metric-label">Courses in Progress</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">85%</div>
+        <div class="metric-label">Attendance Rate</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">3.8</div>
+        <div class="metric-label">CGPA</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">12</div>
+        <div class="metric-label">Completed Tasks</div>
+      </div>
+    </div>
+  
+    <div class="main-content">
+      <div class="courses-column">
+        <div class="course-item">
+          <div class="event-name">Advanced Algorithms</div>
+          <div class="location">Prof. Sarah Jenkins</div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+        </div>
+        <div class="course-item">
+          <div class="event-name">Database Systems</div>
+          <div class="location">Prof. Michael Chen</div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 40%"></div></div>
+        </div>
+      </div>
+  
+      <div class="schedule-column">
+        <h3 style="margin-top:0">Today's Schedule</h3>
+        <div class="schedule-item">
+          <div class="time">09:00 AM - 10:30 AM</div>
+          <div class="event-name">UI Design Workshop</div>
+          <div class="location">Room 302, Design Wing</div>
+        </div>
+        <div class="schedule-item">
+          <div class="time">11:00 AM - 12:30 PM</div>
+          <div class="event-name">Database Lab</div>
+          <div class="location">Computer Lab 4</div>
+        </div>
+      </div>
+  
+      <div class="assignments-sidebar">
+        <h3>Assignments Due</h3>
+        <div class="assign-card">
+          <div style="font-weight: 600">Algorithm Analysis Report</div>
+          <div style="font-size: 12px; opacity: 0.8">Due in 2 days</div>
+          <button class="submit-btn">Submit now</button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="performance-section">
+      <h3>Academic Performance</h3>
+      <p style="color: var(--text-muted); font-size: 14px;">Your average grades over the last semester</p>
+      <div class="chart-placeholder">
+        <svg viewBox="0 0 1000 150" fill="none" preserveAspectRatio="none" style="width:100%; height:100%;">
+          <path d="M0,80 Q150,50 300,70 T600,40 T1000,20" stroke="#2563eb" stroke-width="4" fill="none" />
+        </svg>
+      </div>
+    </div>
+  
+    <div class="footer-stats">
+      <img 
+        src="images/background.jfif" 
+        alt="Campus Background" 
+        class="footer-bg-img"
+      >
+    
+      <div class="stat-item">
+        <div style="font-size: 20px; font-weight: 700;">10K+</div>
+        <div style="font-size: 12px; opacity: 0.8;">Active Students</div>
+      </div>
+      <div class="stat-item">
+        <div style="font-size: 20px; font-weight: 700;">500+</div>
+        <div style="font-size: 12px; opacity: 0.8;">Institutions</div>
+      </div>
+      <div class="stat-item">
+        <div style="font-size: 20px; font-weight: 700;">98%</div>
+        <div style="font-size: 12px; opacity: 0.8;">Satisfaction Rate</div>
+      </div>
+      <div class="stat-item">
+        <div style="font-size: 20px; font-weight: 700;">24/7</div>
+        <div style="font-size: 12px; opacity: 0.8;">Support</div>
+      </div>
+    </div>
+  </div>
+  <div class="edu-container">
+  
+    <div class="section-header">
+      <h2>What Our Users Say</h2>
+      <p>Trusted by educational institutions worldwide</p>
+    </div>
+  
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <img src="images/2.png" class="user-img" alt="User">
+        <p class="quote">"EduManage has transformed how we handle student data. It's intuitive, powerful, and saves us countless hours every week."</p>
+        <div class="user-name">Dr. Sarah Johnson</div>
+        <div class="user-role">Dean, Springfield University</div>
+      </div>
+  
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <img src="images/3.png" class="user-img" alt="User">
+        <p class="quote">"The attendance tracking and grade management features are game-changers. Highly recommend for any educational institution."</p>
+        <div class="user-name">Dr. Matt Henry</div>
+        <div class="user-role">Principal, Riverside Academy</div>
+      </div>
+  
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <img src="images/4.png" class="user-img" alt="User">
+        <p class="quote">"Outstanding support and constant improvements. EduManage grows with our needs and adapts to our workflow perfectly."</p>
+        <div class="user-name">Dr. James Anderson</div>
+        <div class="user-role">Administrator, Central College</div>
+      </div>
+    </div>
+  
+    <div class="cta-section">
+      <h2>Ready to Transform Your Institution?</h2>
+      <p>Join thousands of institutions already using EduManage to streamline their operations.</p>
+      <a href="#" class="btn-get-started">Get started</a>
+    </div>
+  
+    <div class="faq-header">FAQ</div>
+    <div class="faq-section">
+      <div class="faq-item">
+        <div class="faq-question">Q1. What is EduTrack? <span class="faq-icon">▼</span></div>
+        <div class="faq-answer">EduTrack is an all-in-one student management system designed to help schools, colleges, and training centers manage student records, attendance, courses, and communication efficiently.</div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">Q2. Who can use EduTrack? <span class="faq-icon">▼</span></div>
+        <div class="faq-answer">EduTrack is ideal for administrators, teachers, students, and parents. Each user has a customized dashboard for their specific needs.</div>
+      </div>
+  
+      <div class="faq-item">
+        <div class="faq-question">Q3. Is EduTrack cloud-based? <span class="faq-icon">▼</span></div>
+        <div class="faq-answer">Yes, EduTrack is a fully cloud-based platform, allowing you to access data anytime, anywhere, securely.</div>
+      </div>
+    </div>
+  
+  </div>
+  <footer class="site-footer">
+  <div class="footer-container">
+    
+    <div class="footer-brand">
+      <div class="logo-circle">
+        <img src="images/1.png" alt="EduManage Logo">
+      </div>
+      <h2>EduManage</h2>
+      <p>Modern student management system for educational institutions.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Home</h3>
+      <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Event</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Status</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us On :</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-google"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 EduManage. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+ 
+    // --- 1. SELECTION OF ELEMENTS ---
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const slides = document.querySelectorAll(".hero-slide");
+    const modal = document.getElementById('modalOverlay');
+    const openBtn = document.getElementById('regBtn');
+    const closeBtn = document.getElementById('closeModal');
+    const img1 = document.getElementById('bgImg1');
+    const img2 = document.getElementById('bgImg2');
+    const loginBtn = document.querySelector('.login-btn');
+    const headerActions = document.getElementById('headerActions');
+    const bellIcon = document.querySelector('.notification-bell');
+    const notifyDropdown = document.getElementById('notificationDropdown');
+  
+    let currentSlide = 0;
+    let bgToggle = true;
+  
+    // --- 2. MOBILE MENU LOGIC ---
+    if (menuToggle) {
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    }
+  
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.tagName === "A" && window.innerWidth <= 768) {
+        navLinks.classList.remove("show");
+      }
+    });
+  
+    // --- 3. HERO IMAGE SLIDER (Every 0.2s) ---
+    function swapHeroImage() {
+      if (slides.length < 2) return;
+      slides[currentSlide].classList.remove("active");
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add("active");
+    }
+    setInterval(swapHeroImage, 200);
+  
+    // --- 4. MODAL & LOGIN LOGIC ---
+    if (openBtn) {
+      openBtn.addEventListener('click', () => { modal.style.display = 'flex'; });
+    }
+    
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
+    }
+  
+    if (loginBtn) {
+      loginBtn.addEventListener('click', () => {
+        modal.style.display = 'none'; // Hide Modal
+        openBtn.style.display = 'none'; // Hide Register Button
+        headerActions.style.display = 'flex'; // Show Bell & Profile
+      });
+    }
+  
+    // --- 5. MODAL BG BLINKING ANIMATION (Every 3s) ---
+    setInterval(() => {
+      if (img1 && img2) {
+        img1.style.opacity = bgToggle ? '0' : '1';
+        img2.style.opacity = bgToggle ? '1' : '0';
+        bgToggle = !bgToggle;
+      }
+    }, 3000);
+  
+    // --- 6. NOTIFICATION SYSTEM ---
+    if (bellIcon) {
+      bellIcon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifyDropdown.classList.toggle('show');
+      });
+    }
+  
+    // Prevent dropdown from closing if clicking inside the message box
+    if (notifyDropdown) {
+      notifyDropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    }
+  
+    // --- 7. GLOBAL CLICK LISTENER (Closes Modal & Dropdown) ---
+    window.addEventListener('click', (e) => {
+      // Close modal if clicking outside
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+      // Close dropdown if clicking anywhere else
+      if (notifyDropdown && !bellIcon.contains(e.target)) {
+        notifyDropdown.classList.remove('show');
+      }
+    });
+
+
+</script>
+</body>
+</html>

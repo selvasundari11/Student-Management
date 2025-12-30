@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprehensive student management system</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        .app {
+            display: flex;
+            height: 100vh;
+            background: #f5f7fb;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo {
+            color: #1d4ed8;
+            margin-bottom: 30px;
+        }
+        
+        .menu {
+            flex: 1;
+        }
+        
+        .menu-item {
+            display: block;
+            padding: 10px;
+            color: #555;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        
+        .menu-item.active,
+        .menu-item:hover {
+            background: #1d4ed8;
+            color: #fff;
+        }
+        
+        .user {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #ddd;
+            border-radius: 50%;
+        }
+        
+        .logout {
+            margin-top: 15px;
+            padding: 10px;
+            border: none;
+            background: #1d4ed8;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        /* Header */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .topbar input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .card span {
+            color: #777;
+        }
+        
+        .card strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+        
+        /* Learning */
+        .learning {
+            background: #fff;
+            padding: 25px;
+            border-radius: 16px;
+        }
+        
+        .learning-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .time {
+            color: #555;
+        }
+        
+        .course {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .thumbnail {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #4f46e5, #9333ea);
+            border-radius: 16px;
+            color: white;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .progress {
+            background: #eee;
+            height: 8px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: #1d4ed8;
+            border-radius: 10px;
+        }
+        
+        .courses-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+        }
+        
+        .filter-btn.active {
+            background: #1d4ed8;
+            color: #fff;
+            border-color: #1d4ed8;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        /* Course Card - FIXED */
+        .course-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Course Image - FIXED */
+        .course-image {
+            height: 140px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .course-card:hover .course-image img {
+            transform: scale(1.05);
+        }
+        
+        .rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .course-body {
+            padding: 20px;
+        }
+        
+        .category {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .course-body h3 {
+            font-size: 18px;
+            margin: 12px 0 16px;
+            line-height: 1.4;
+            color: #1f2937;
+        }
+        
+        .instructor {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            color: #6b7280;
+        }
+        
+        .instructor .avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+        }
+        
+        /* Progress Bar */
+        .course-progress {
+            height: 6px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        
+        .course-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        /* Filter status data attributes */
+        .course-card[data-status="active"] .category {
+            color: #10b981;
+        }
+        
+        .course-card[data-status="completed"] .category {
+            color: #059669;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+  <!-- Top blue bar -->
+  <div class="top-bar">
+    Comprehensive student management system
+  </div>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="nav-container">
+        <div class="brand">
+            <a href="#" class="brand-logo">
+              <img src="images/1.png" alt="Edu manage logo">
+            </a>
+            <div class="brand-text">
+              <div>Edu manage</div>
+            </div>
+          </div>
+          
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="course.html">Course</a></li>
+          <li><a href="sessions.html">Sessions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+        </ul>
+       
+        
+          <div class="header-actions" id="headerActions" >
+            <div class="icon-group" id="bellContainer">
+              <i class="fas fa-bell notification-bell"></i>
+              <div class="notification-dropdown" id="notificationDropdown">
+                  <div class="alert alert-warning">
+                      <strong>Your attendance has fallen below 75%.</strong> Please attend upcoming classes regularly.
+                  </div>
+                  <div class="alert alert-info">
+                      <em>Cultural Fest 2025 registrations are now open till Nov 10th.</em>
+                  </div>
+              </div>
+              
+              <div class="bell-dot"></div> </div>
+              <a href="contactus.html" style="text-decoration: none; color: inherit;">
+                <i class="fas fa-comment-alt contact-icon"></i>
+              </a>
+            <div class="profile-container">
+              <img src="images/4.png" alt="Profile" class="header-profile-img">
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-overlay" id="modalOverlay">
+          <div class="modal-bg-images">
+            <img src="images/5.png" id="bgImg1">
+            <img src="images/12.png" id="bgImg2" style="opacity: 0;">
+          </div>
+        
+          <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Register Free !</h2>
+            
+            <form>
+              <input type="email" class="reg-input" placeholder="Enter your e-mail">
+              <input type="password" class="reg-input" placeholder="Password">
+              
+              <div class="form-row">
+                <button type="button" class="login-btn">Login</button>
+                <a href="#" class="forgot-pwd">Forget your password?</a>
+              </div>
+              
+              <div class="divider"><span>Sign Up Using</span></div>
+              
+              <div class="social-group">
+                <i class="fab fa-google"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+              </div>
+              
+              <p class="signup-text">
+                Don't have an account? <a href="#">Create New Account</a>
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Edu Track</h2>
+            
+            <nav class="menu">
+                <a class="menu-item">Dashboard</a>
+                <a class="menu-item active">My Courses</a>
+                <a class="menu-item">Schedule</a>
+                <a class="menu-item">Attendance</a>
+                <a class="menu-item">Assignments</a>
+                <a class="menu-item">Finance Details</a>
+            </nav>
+            
+            <div class="user">
+                <div class="avatar"></div>
+                <div>
+                    <strong>Mikejohn</strong>
+                    <small>Mike@gmail.com</small>
+                </div>
+            </div>
+            
+            <button class="logout">Logout</button>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h1>My Learnings</h1>
+                    <p>Here's what's happening with your studies today.</p>
+                </div>
+                <input type="search" placeholder="Search Information" />
+            </header>
+            
+            <!-- Stats Cards -->
+            <section class="stats">
+                <div class="card">
+                    <span>In Progress</span>
+                    <strong>4 Courses</strong>
+                </div>
+                <div class="card">
+                    <span>Completed</span>
+                    <strong>12 Courses</strong>
+                </div>
+                <div class="card">
+                    <span>Certificates</span>
+                    <strong>7 Earned</strong>
+                </div>
+                <div class="card">
+                    <span>Hours Spent</span>
+                    <strong>142h 30m</strong>
+                </div>
+            </section>
+            
+            <!-- Continue Learning -->
+            <section class="learning">
+                <div class="learning-header">
+                    <div>
+                        <h2>Continue Learning</h2>
+                        <p>Pick up where you left off</p>
+                    </div>
+                    <span class="time">2h 15m left</span>
+                </div>
+                
+                <div class="course">
+                    <div class="thumbnail">▶</div>
+                    <div class="course-info">
+                        <span class="tag">UI/UX Design</span>
+                        <h3>Advanced Prototyping in Figma</h3>
+                        <p>Master interactive components, variables, and advanced animation techniques to build realistic prototypes.</p>
+                        <small>Progress (Module 3/8)</small>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <!-- Header -->
+        <div class="courses-header">
+            <h2>My Courses</h2>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+        </div>
+        
+        <!-- Courses Grid -->
+        <div class="courses-grid">
+            <!-- Course Card 1 - FIXED STRUCTURE -->
+            <div class="course-card" data-status="active">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop" alt="Full Stack Python" loading="lazy">
+                    <span class="rating">4.8⭐</span>
+                </div>
+                <div class="course-body">
+                    <span class="category">Development</span>
+                    <h3>Full Stack Python Bootcamp</h3>
+                    <div class="instructor">
+                        <div class="avatar"></div>
+                        <span>Dr. Angela Yu</span>
+                    </div>
+                    <div class="course-progress">
+                        <div class="course-progress-bar" style="width:32%"></div>
+                    </div>
+                    <div class="course-meta">
+                        <span>32% Complete</span>
+                        <span>45/120 Lessons</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course Card 2 - FIXED STRUCTURE -->
+            <div class="course-card" data-status="active">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=200&fit=crop" alt="Digital Marketing" loading="lazy">
+                    <span class="rating">4.9⭐</span>
+                </div>
+                <div class="course-body">
+                    <span class="category">Marketing</span>
+                    <h3>Digital Marketing Masterclass</h3>
+                    <div class="instructor">
+                        <div class="avatar"></div>
+                        <span>Brad Batesole</span>
+                    </div>
+                    <div class="course-progress">
+                        <div class="course-progress-bar" style="width:68%"></div>
+                    </div>
+                    <div class="course-meta">
+                        <span>68% Complete</span>
+                        <span>82/120 Lessons</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Course Card 3 - FIXED STRUCTURE -->
+            <div class="course-card" data-status="completed">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop" alt="React Development" loading="lazy">
+                    <span class="rating">4.8⭐</span>
+                </div>
+                <div class="course-body">
+                    <span class="category">Development</span>
+                    <h3>Modern React with Redux</h3>
+                    <div class="instructor">
+                        <div class="avatar"></div>
+                        <span>Stephen Grider</span>
+                    </div>
+                    <div class="course-progress">
+                        <div class="course-progress-bar" style="width:100%"></div>
+                    </div>
+                    <div class="course-meta">
+                        <span>Completed</span>
+                        <span>50/50 Lessons</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="site-footer">
+        <div class="footer-container">
+          
+          <div class="footer-brand">
+            <div class="logo-circle">
+              <img src="images/1.png" alt="EduManage Logo">
+            </div>
+            <h2>EduManage</h2>
+            <p>Modern student management system for educational institutions.</p>
+          </div>
+      
+          <div class="footer-column">
+            <h3>Home</h3>
+            <ul>
+              <li><a href="#">Dashboard</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">About us</a></li>
+              <li><a href="#">Event</a></li>
+            </ul>
+          </div>
+      
+          <div class="footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Status</a></li>
+            </ul>
+          </div>
+      
+          <div class="footer-social">
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-google"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+      
+        </div>
+      
+        <div class="footer-bottom">
+          <p>&copy; 2025 EduManage. All rights reserved.</p>
+        </div>
+      </footer>
+      
+      <script>
+       
+          // 1. Define all elements first
+          const bellIcon = document.querySelector('.notification-bell');
+          const notifyDropdown = document.getElementById('notificationDropdown');
+          const modal = document.getElementById('modalOverlay');
+          const loginBtn = document.querySelector('.login-btn');
+          const headerActions = document.getElementById('headerActions');
+          const openBtn = document.getElementById('regBtn'); // Ensure your 'Register Free' button has id="regBtn"
+        
+          // 2. Logic to Show Header Actions (Bell/Profile) after Login
+          if (loginBtn) {
+            loginBtn.addEventListener('click', () => {
+              modal.style.display = 'none';
+              if (openBtn) openBtn.style.display = 'none';
+              headerActions.style.display = 'flex'; 
+            });
+          }
+        
+          // 3. Notification Toggle Logic
+          if (bellIcon) {
+            bellIcon.addEventListener('click', function(e) {
+              e.preventDefault();
+              e.stopPropagation(); // Stops the click from reaching the 'window' listener below
+              notifyDropdown.classList.toggle('show');
+              console.log("Dropdown toggled");
+            });
+          }
+        
+          // 4. Global Click Listener (To close things when clicking away)
+          window.addEventListener('click', function(e) {
+            // Close dropdown if clicking outside of the bell and the menu
+            if (notifyDropdown && notifyDropdown.classList.contains('show')) {
+              if (!notifyDropdown.contains(e.target) && !bellIcon.contains(e.target)) {
+                notifyDropdown.classList.remove('show');
+              }
+            }
+            
+            // Close modal if clicking outside
+            if (e.target === modal) {
+              modal.style.display = 'none';
+            }
+          });
+          // 1. Select the elements
+      const profileImg = document.querySelector('.header-profile-img');
+      const modalOverlay = document.getElementById('modalOverlay');
+      const closeModal = document.getElementById('closeModal');
+    
+      // 2. Add Click Event to Profile Image
+      if (profileImg) {
+        profileImg.addEventListener('click', () => {
+          // Show the modal
+          modalOverlay.style.display = 'flex';
+          console.log("Profile clicked - Modal opened");
+        });
+      }
+    
+      // 3. Ensure the close button still works
+      if (closeModal) {
+        closeModal.addEventListener('click', () => {
+          modalOverlay.style.display = 'none';
+        });
+      }
+    
+      // 4. Close if clicking outside the modal content
+      window.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          modalOverlay.style.display = 'none';
+        }
+      });
+
+     
+        // Filter functionality - NOW WORKS CORRECTLY
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.course-card');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                // Filter cards based on data-status attribute
+                cards.forEach(card => {
+                    if (filter === 'all' || card.dataset.status === filter) {
+                        card.style.display = 'block';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(10px)';
+                        setTimeout(() => {
+                            if (card.style.display !== 'block') {
+                                card.style.display = 'none';
+                            }
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Add smooth hover animations
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    
+        
+      </script>
+      </body>
+      </html>

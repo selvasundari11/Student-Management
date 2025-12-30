@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprehensive student management system</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+      
+      .app-layout {
+        display: flex;
+        height: 100vh;
+        background: #f4f6fb;
+      }
+      
+      /* Sidebar */
+      .sidebar {
+        width: 240px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 0 20px 20px 0;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .logo {
+        color: #1d4ed8;
+        margin-bottom: 30px;
+      }
+      
+      .nav a {
+        display: block;
+        padding: 10px;
+        margin-bottom: 5px;
+        border-radius: 10px;
+        color: #444;
+        cursor: pointer;
+      }
+      
+      .nav a.active {
+        background: #1d4ed8;
+        color: #fff;
+      }
+      
+      .sidebar-user {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+        align-items: center;
+      }
+      
+      .avatar {
+        width: 40px;
+        height: 40px;
+        background: #ddd;
+        border-radius: 50%;
+      }
+      
+      .logout-btn {
+        margin-top: 15px;
+        padding: 10px;
+        border: none;
+        background: #1d4ed8;
+        color: white;
+        border-radius: 10px;
+      }
+      
+      /* Main */
+      .main-content {
+        flex: 1;
+        padding: 25px;
+      }
+      
+      /* Dates */
+      .date-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      
+      .date-card {
+        width: 80px;
+        background: #fff;
+        padding: 10px;
+        border-radius: 15px;
+        text-align: center;
+      }
+      
+      .date-card.active {
+        background: #1d4ed8;
+        color: white;
+      }
+      
+      /* Schedule Header */
+      .schedule-header {
+        background: #e5e5e5;
+        padding: 20px;
+        border-radius: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+      
+      .calendar-select {
+        padding: 8px;
+        border-radius: 10px;
+      }
+      
+      /* Sessions */
+      .sessions-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      
+      .session-card {
+        background: #fff;
+        padding: 15px;
+        border-radius: 15px;
+        min-height: 160px;
+      }
+      
+      .time {
+        color: #2563eb;
+        font-size: 13px;
+      }
+      
+      .participants {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      
+      .p-avatar {
+        width: 70px;
+        height: 40px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #ddd;
+        flex-shrink: 0;
+      }
+      
+      .p-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      
+      /* Optional overlap (looks better) */
+      .participants {
+        display: flex;
+        align-items: center;
+      }
+      
+      .p-avatar {
+        margin-left: -8px;
+        border: 2px solid #fff;
+      }
+      
+      .more {
+        font-size: 12px;
+        background: #eee;
+        padding: 4px 6px;
+        border-radius: 50%;
+      }
+      
+</style>
+</head>
+<body>
+  <!-- Top blue bar -->
+  <div class="top-bar">
+    Comprehensive student management system
+  </div>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="nav-container">
+        <div class="brand">
+            <a href="#" class="brand-logo">
+              <img src="images/1.png" alt="Edu manage logo">
+            </a>
+            <div class="brand-text">
+              <div>Edu manage</div>
+            </div>
+          </div>
+          
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="course.html">Course</a></li>
+          <li><a href="sessions.html">Sessions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+        </ul>
+       
+        
+          <div class="header-actions" id="headerActions" >
+            <div class="icon-group" id="bellContainer">
+              <i class="fas fa-bell notification-bell"></i>
+              <div class="notification-dropdown" id="notificationDropdown">
+                  <div class="alert alert-warning">
+                      <strong>Your attendance has fallen below 75%.</strong> Please attend upcoming classes regularly.
+                  </div>
+                  <div class="alert alert-info">
+                      <em>Cultural Fest 2025 registrations are now open till Nov 10th.</em>
+                  </div>
+              </div>
+              
+              <div class="bell-dot"></div> </div>
+              <a href="contactus.html" style="text-decoration: none; color: inherit;">
+                <i class="fas fa-comment-alt contact-icon"></i>
+              </a>
+            <div class="profile-container">
+              <img src="images/4.png" alt="Profile" class="header-profile-img">
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-overlay" id="modalOverlay">
+          <div class="modal-bg-images">
+            <img src="images/5.png" id="bgImg1">
+            <img src="images/12.png" id="bgImg2" style="opacity: 0;">
+          </div>
+        
+          <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Register Free !</h2>
+            
+            <form>
+              <input type="email" class="reg-input" placeholder="Enter your e-mail">
+              <input type="password" class="reg-input" placeholder="Password">
+              
+              <div class="form-row">
+                <button type="button" class="login-btn">Login</button>
+                <a href="#" class="forgot-pwd">Forget your password?</a>
+              </div>
+              
+              <div class="divider"><span>Sign Up Using</span></div>
+              
+              <div class="social-group">
+                <i class="fab fa-google"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+              </div>
+              
+              <p class="signup-text">
+                Don't have an account? <a href="#">Create New Account</a>
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">Edu Track</h2>
+  
+      <nav class="nav">
+        <a>Dashboard</a>
+        <a>My Courses</a>
+        <a class="active">Schedule</a>
+        <a>Attendance</a>
+        <a>Assignments</a>
+        <a>Finance Details</a>
+      </nav>
+  
+      <div class="sidebar-user">
+        <div class="avatar"></div>
+        <div>
+          <strong>Mikejohn</strong>
+          <small>Mike@gmail.com</small>
+        </div>
+      </div>
+  
+      <button class="logout-btn">Logout</button>
+    </aside>
+  
+    <!-- Main Schedule Section -->
+    <main class="main-content">
+  
+      <!-- Date Cards -->
+      <div class="date-row">
+        <div class="date-card active">
+          <span>Mon</span>
+          <small>Dec,04,25</small>
+          <strong>04</strong>
+        </div>
+        <div class="date-card"><strong>05</strong><span>Tue</span></div>
+        <div class="date-card"><strong>06</strong><span>Wed</span></div>
+        <div class="date-card"><strong>07</strong><span>Thus</span></div>
+        <div class="date-card"><strong>08</strong><span>Fri</span></div>
+        <div class="date-card"><strong>09</strong><span>Sat</span></div>
+        <div class="date-card"><strong>10</strong><span>Sun</span></div>
+      </div>
+  
+      <!-- Schedule Header -->
+      <div class="schedule-header">
+        <div>
+          <h2>Schedule</h2>
+          <p>Dec, 04, 12, 2025.<br><strong>Today</strong></p>
+        </div>
+  
+        <div class="schedule-info">
+          <h2>Monday</h2>
+          <p>8 Sessions</p>
+        </div>
+  
+        <select class="calendar-select">
+          <option>2024 - 2025</option>
+        </select>
+      </div>
+  
+      <!-- Sessions Grid -->
+      <div class="sessions-grid">
+
+        <!-- Card 1 -->
+        <div class="session-card">
+          <span class="time">10:00 AM - 11:30 AM</span>
+          <h4>UX Research Methods</h4>
+          <small>Live Workshop with Mentor</small>
+      
+          <div class="participants">
+            <div class="p-avatar">
+              <img src="images/Group 30993.png" alt="Participant">
+            </div>
+          
+            <span class="more">+2</span>
+          </div>
+        </div>
+      
+        <!-- Card 2 -->
+        <div class="session-card">
+          <span class="time">10:00 AM - 11:30 AM</span>
+          <h4>UX Research Methods</h4>
+          <small>Live Workshop with Mentor</small>
+          <div class="participants">
+            <div class="p-avatar">
+                <img src="images/Group 30993.png" alt="Participant">
+              </div>
+            <span class="more">+2</span>
+          </div>
+        </div>
+      
+        <!-- Card 3 -->
+        <div class="session-card">
+          <span class="time">10:00 AM - 11:30 AM</span>
+          <h4>UX Research Methods</h4>
+          <small>Live Workshop with Mentor</small>
+          <div class="participants">
+            <div class="p-avatar">
+                <img src="images/Group 30993.png" alt="Participant">
+              </div>
+            <span class="more">+2</span>
+          </div>
+        </div>
+      
+        <!-- Card 4 -->
+        <div class="session-card">
+          <span class="time">10:00 AM - 11:30 AM</span>
+          <h4>UX Research Methods</h4>
+          <small>Live Workshop with Mentor</small>
+          <div class="participants">
+            <div class="p-avatar">
+                <img src="images/Group 30993.png" alt="Participant">
+              </div>
+            <span class="more">+2</span>
+          </div>
+        </div>
+      
+        <!-- Card 5 -->
+        <div class="session-card">
+          <span class="time">10:00 AM - 11:30 AM</span>
+          <h4>UX Research Methods</h4>
+          <small>Live Workshop with Mentor</small>
+          <div class="participants">
+            <div class="p-avatar">
+                <img src="images/Group 30993.png" alt="Participant">
+              </div>
+            <span class="more">+2</span>
+          </div>
+        </div>
+      
+        <!-- Card 6 -->
+        <div class="session-card">
+          <span class="time">10:00 AM - 11:30 AM</span>
+          <h4>UX Research Methods</h4>
+          <small>Live Workshop with Mentor</small>
+          <div class="participants">
+            <div class="p-avatar">
+                <img src="images/Group 30993.png" alt="Participant">
+              </div>
+            <span class="more">+2</span>
+          </div>
+        </div>
+      
+        <!-- Card 7 -->
+        <div class="session-card">
+          <span class="time">10:00 AM - 11:30 AM</span>
+          <h4>UX Research Methods</h4>
+          <small>Live Workshop with Mentor</small>
+          <div class="participants">
+            <div class="p-avatar">
+                <img src="images/Group 30993.png" alt="Participant">
+              </div>
+            <span class="more">+2</span>
+          </div>
+        </div>
+      
+        <!-- Card 8 -->
+        <div class="session-card">
+          <span class="time">10:00 AM - 11:30 AM</span>
+          <h4>UX Research Methods</h4>
+          <small>Live Workshop with Mentor</small>
+          <div class="participants">
+            <div class="p-avatar">
+                <img src="images/Group 30993.png" alt="Participant">
+              </div>
+            <span class="more">+2</span>
+          </div>
+        </div>
+      
+      </div>
+      <footer class="site-footer">
+        <div class="footer-container">
+          
+          <div class="footer-brand">
+            <div class="logo-circle">
+              <img src="images/1.png" alt="EduManage Logo">
+            </div>
+            <h2>EduManage</h2>
+            <p>Modern student management system for educational institutions.</p>
+          </div>
+      
+          <div class="footer-column">
+            <h3>Home</h3>
+            <ul>
+              <li><a href="#">Dashboard</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">About us</a></li>
+              <li><a href="#">Event</a></li>
+            </ul>
+          </div>
+      
+          <div class="footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Status</a></li>
+            </ul>
+          </div>
+      
+          <div class="footer-social">
+            <h3>Follow Us On :</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-google"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+      
+        </div>
+      
+        <div class="footer-bottom">
+          <p>&copy; 2025 EduManage. All rights reserved.</p>
+        </div>
+      </footer>
+      
+      <script>
+       
+          // 1. Define all elements first
+          const bellIcon = document.querySelector('.notification-bell');
+          const notifyDropdown = document.getElementById('notificationDropdown');
+          const modal = document.getElementById('modalOverlay');
+          const loginBtn = document.querySelector('.login-btn');
+          const headerActions = document.getElementById('headerActions');
+          const openBtn = document.getElementById('regBtn'); // Ensure your 'Register Free' button has id="regBtn"
+        
+          // 2. Logic to Show Header Actions (Bell/Profile) after Login
+          if (loginBtn) {
+            loginBtn.addEventListener('click', () => {
+              modal.style.display = 'none';
+              if (openBtn) openBtn.style.display = 'none';
+              headerActions.style.display = 'flex'; 
+            });
+          }
+        
+          // 3. Notification Toggle Logic
+          if (bellIcon) {
+            bellIcon.addEventListener('click', function(e) {
+              e.preventDefault();
+              e.stopPropagation(); // Stops the click from reaching the 'window' listener below
+              notifyDropdown.classList.toggle('show');
+              console.log("Dropdown toggled");
+            });
+          }
+        
+          // 4. Global Click Listener (To close things when clicking away)
+          window.addEventListener('click', function(e) {
+            // Close dropdown if clicking outside of the bell and the menu
+            if (notifyDropdown && notifyDropdown.classList.contains('show')) {
+              if (!notifyDropdown.contains(e.target) && !bellIcon.contains(e.target)) {
+                notifyDropdown.classList.remove('show');
+              }
+            }
+            
+            // Close modal if clicking outside
+            if (e.target === modal) {
+              modal.style.display = 'none';
+            }
+          });
+          // 1. Select the elements
+      const profileImg = document.querySelector('.header-profile-img');
+      const modalOverlay = document.getElementById('modalOverlay');
+      const closeModal = document.getElementById('closeModal');
+    
+      // 2. Add Click Event to Profile Image
+      if (profileImg) {
+        profileImg.addEventListener('click', () => {
+          // Show the modal
+          modalOverlay.style.display = 'flex';
+          console.log("Profile clicked - Modal opened");
+        });
+      }
+    
+      // 3. Ensure the close button still works
+      if (closeModal) {
+        closeModal.addEventListener('click', () => {
+          modalOverlay.style.display = 'none';
+        });
+      }
+    
+      // 4. Close if clicking outside the modal content
+      window.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          modalOverlay.style.display = 'none';
+        }
+      });
+        
+      </script>
+      </body>
+      </html>
+      
+  

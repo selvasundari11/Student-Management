@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprehensive student management system</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+
+
+
+  :root{
+    --primary:#2563eb;
+    --primary-light:#e0edff;
+    --accent:#1d4ed8;
+    --success:#10b981;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+    --text:#111827;
+    --muted:#6b7280;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --sidebar:#1e293b;
+    --radius:14px;
+  }
+  
+  /* Reset and base */
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+  body{margin:0;padding:0;}
+
+/* Main layout */
+.dashboard-container{
+  display:flex;
+  min-height:100vh;
+  background:var(--bg);
+}
+
+/* Sidebar */
+.sidebar{
+  width:260px;
+  background:rgb(62, 62, 223);
+  color:white;
+  padding:20px 0;
+  box-shadow:4px 0 20px rgba(0,0,0,.1);
+  position:fixed;
+  height:100vh;
+  left:0;
+  top:0;
+  z-index:1000;
+  overflow-y:auto;
+}
+.sidebar-logo{
+  padding:0 24px 32px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  margin-bottom:32px;
+}
+.logo-text{
+  font-size:24px;
+  font-weight:700;
+  color:white;
+  margin:0;
+  letter-spacing:-.5px;
+}
+.logo-sub{
+  font-size:12px;
+  color:#94a3b8;
+  margin:4px 0 0;
+}
+
+.nav-section{
+  padding:0 24px;
+  margin-bottom:32px;
+}
+.nav-title{
+  font-size:11px;
+  color:#94a3b8;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin:0 0 12px;
+  font-weight:500;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 0;
+  color:#cbd5e1;
+  text-decoration:none;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:500;
+  transition:all .2s;
+  cursor:pointer;
+}
+.nav-item:hover,
+.nav-item.active{
+  color:white;
+  background:rgba(255,255,255,.1);
+  padding-left:8px;
+}
+.nav-item i{
+  width:20px;
+  font-size:16px;
+}
+
+/* Main content area */
+.main-content{
+  margin-left:260px;
+  flex:1;
+  padding:24px;
+  transition:margin-left .3s;
+}
+@media(max-width:1024px){
+  .sidebar{transform:translateX(-100%);}
+  .main-content{margin-left:0;}
+  .sidebar.mobile-open{transform:translateX(0);}
+}
+
+/* Header */
+.dashboard-header{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  margin-bottom:24px;
+  padding-bottom:20px;
+  border-bottom:1px solid #e2e8f0;
+}
+.header-left h2{
+  font-size:24px;
+  color:var(--text);
+  margin:0 0 4px;
+  font-weight:700;
+}
+.header-left p{
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.mobile-menu-btn{
+  display:none;
+  background:none;
+  border:none;
+  font-size:20px;
+  color:var(--text);
+  cursor:pointer;
+  padding:8px;
+  border-radius:8px;
+}
+@media(max-width:768px){
+  .mobile-menu-btn{display:block;}
+  .header-right .desktop-only{display:none;}
+}
+.header-search{
+  display:flex;
+  align-items:center;
+  background:var(--card);
+  padding:8px 16px;
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.header-search input{
+  border:none;
+  outline:none;
+  font-size:14px;
+  background:transparent;
+  margin-left:8px;
+  min-width:200px;
+}
+@media(max-width:500px){
+  .header-search input{min-width:120px;}
+}
+
+/* Stats row */
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+.stat-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:0 4px 12px rgba(15,23,42,.08);
+  border:1px solid #f1f5f9;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(15,23,42,.12);
+}
+.stat-label{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:8px;
+  font-weight:500;
+}
+.stat-value{
+  font-size:28px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:4px;
+}
+.stat-sub{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* Dashboard grid */
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:2.2fr 1fr;
+  gap:24px;
+}
+@media(max-width:900px){
+  .dashboard-grid{grid-template-columns:1fr;}
+}
+
+/* Section cards */
+.section-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:0 4px 12px rgba(15,23,42,.08);
+  border:1px solid #f1f5f9;
+  margin-bottom:24px;
+}
+.section-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+.section-title{
+  font-size:18px;
+  font-weight:700;
+  color:var(--text);
+  margin:0;
+}
+.section-link{
+  font-size:13px;
+  color:var(--primary);
+  cursor:pointer;
+  font-weight:500;
+  transition:color .2s;
+}
+.section-link:hover{color:var(--accent);}
+
+/* Course items */
+.course-item{
+  background:#f8fafc;
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:12px;
+  border:1px solid #e2e8f0;
+  transition:box-shadow .2s;
+}
+.course-item:hover{box-shadow:0 4px 12px rgba(37,99,235,.1);}
+.course-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:12px;
+}
+.course-title{
+  font-size:15px;
+  font-weight:700;
+  color:var(--text);
+  margin:0 0 4px;
+}
+.course-prof{
+  font-size:12px;
+  color:var(--muted);
+}
+.course-time{
+  font-size:12px;
+  color:var(--primary);
+  font-weight:600;
+}
+.course-progress-bar{
+  height:8px;
+  border-radius:999px;
+  background:#e2e8f0;
+  overflow:hidden;
+}
+.course-progress{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  transition:width .3s;
+}
+
+/* Performance chart */
+.performance-chart{
+  height:140px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  position:relative;
+  overflow:hidden;
+  margin-top:16px;
+}
+.performance-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(45deg,rgba(255,255,255,.1),transparent);
+  animation:shine 3s infinite;
+}
+@keyframes shine{
+  0%{transform:translateX(-100%) translateY(-100%) rotate(45deg);}
+  100%{transform:translateX(100%) translateY(100%) rotate(45deg);}
+}
+
+/* Schedule */
+.schedule-item{
+  background:#f8fafc;
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:12px;
+  border-left:4px solid var(--success);
+}
+.schedule-time{
+  font-size:12px;
+  color:var(--success);
+  font-weight:700;
+  margin-bottom:4px;
+}
+.schedule-title{
+  font-size:15px;
+  font-weight:700;
+  color:var(--text);
+  margin:0 0 4px;
+}
+.schedule-location{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* Assignments */
+.assignments-card{
+  background:linear-gradient(135deg,#1e40af,#3b82f6);
+  color:white;
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:0 10px 30px rgba(37,99,235,.3);
+}
+.assignments-header h3{
+  margin:0 0 20px;
+  font-size:18px;
+  font-weight:700;
+}
+.assignments-header i{
+  position:absolute;
+  right:24px;
+  top:24px;
+  font-size:20px;
+  opacity:.8;
+}
+.assignment-item{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(10px);
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:12px;
+  border:1px solid rgba(255,255,255,.2);
+}
+.assignment-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.assignment-name{
+  font-weight:700;
+  font-size:14px;
+}
+.assignment-badge{
+  font-size:11px;
+  padding:4px 10px;
+  border-radius:20px;
+  background:rgba(254,226,226,.8);
+  color:#dc2626;
+  font-weight:600;
+}
+.assignment-meta{
+  font-size:12px;
+  opacity:.9;
+  margin-bottom:12px;
+}
+.assignment-actions{
+  display:flex;
+  gap:8px;
+}
+.assignment-btn{
+  flex:1;
+  padding:8px 12px;
+  border-radius:8px;
+  border:none;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+}
+.assignment-btn{
+  background:white;
+  color:#1e40af;
+}
+.assignment-btn.secondary{
+  background:transparent;
+  color:white;
+  border:1px solid rgba(255,255,255,.5);
+}
+.assignment-btn:hover{transform:translateY(-1px);}
+
+/* Responsive adjustments */
+@media(max-width:900px){
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  .stats-row{grid-template-columns:1fr;}
+  .main-content{padding:16px;}
+  .section-card{padding:16px;}
+}
+
+</style>
+</head>
+<body>
+  <!-- Top blue bar -->
+  <div class="top-bar">
+    Comprehensive student management system
+  </div>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="nav-container">
+        <div class="brand">
+            <a href="#" class="brand-logo">
+              <img src="images/1.png" alt="Edu manage logo">
+            </a>
+            <div class="brand-text">
+              <div>Edu manage</div>
+            </div>
+          </div>
+          
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="course.html">Course</a></li>
+          <li><a href="sessions.html">Sessions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+        </ul>
+       
+        
+          <div class="header-actions" id="headerActions" >
+            <div class="icon-group" id="bellContainer">
+              <i class="fas fa-bell notification-bell"></i>
+              <div class="notification-dropdown" id="notificationDropdown">
+                  <div class="alert alert-warning">
+                      <strong>Your attendance has fallen below 75%.</strong> Please attend upcoming classes regularly.
+                  </div>
+                  <div class="alert alert-info">
+                      <em>Cultural Fest 2025 registrations are now open till Nov 10th.</em>
+                  </div>
+              </div>
+              
+              <div class="bell-dot"></div> </div>
+              <a href="contactus.html" style="text-decoration: none; color: inherit;">
+                <i class="fas fa-comment-alt contact-icon"></i>
+              </a>
+            <div class="profile-container">
+              <img src="images/4.png" alt="Profile" class="header-profile-img">
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-overlay" id="modalOverlay">
+          <div class="modal-bg-images">
+            <img src="images/5.png" id="bgImg1">
+            <img src="images/12.png" id="bgImg2" style="opacity: 0;">
+          </div>
+        
+          <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Register Free !</h2>
+            
+            <form>
+              <input type="email" class="reg-input" placeholder="Enter your e-mail">
+              <input type="password" class="reg-input" placeholder="Password">
+              
+              <div class="form-row">
+                <button type="button" class="login-btn">Login</button>
+                <a href="#" class="forgot-pwd">Forget your password?</a>
+              </div>
+              
+              <div class="divider"><span>Sign Up Using</span></div>
+              
+              <div class="social-group">
+                <i class="fab fa-google"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+              </div>
+              
+              <p class="signup-text">
+                Don't have an account? <a href="#">Create New Account</a>
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+
+<div class="dashboard-container">
+  
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <h1 class="logo-text">EduTrack</h1>
+      <p class="logo-sub">Student Portal</p>
+    </div>
+    
+    <div class="nav-section">
+      <h4 class="nav-title">MAIN</h4>
+      <a href="#" class="nav-item active">
+        <i class="fas fa-tachometer-alt"></i>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-calendar-alt"></i>
+        Schedule
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-tasks"></i>
+        Assignments
+      </a>
+    </div>
+    
+    <div class="nav-section">
+      <h4 class="nav-title">COURSES</h4>
+      <a href="#" class="nav-item">
+        <i class="fas fa-book"></i>
+        My Courses
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-chart-line"></i>
+        Grades
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-users"></i>
+        Professors
+      </a>
+    </div>
+    
+    <div class="nav-section">
+      <h4 class="nav-title">ACADEMIC</h4>
+      <a href="#" class="nav-item">
+        <i class="fas fa-clipboard-list"></i>
+        Attendance
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-file-alt"></i>
+        Transcripts
+      </a>
+    </div>
+    
+    <div class="nav-section">
+      <h4 class="nav-title">SETTINGS</h4>
+      <a href="#" class="nav-item">
+        <i class="fas fa-cog"></i>
+        Profile
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-sign-out-alt"></i>
+        Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div class="dashboard-header">
+      <div class="header-left">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div>
+          <h2>Hello, Alex!</h2>
+          <p>Here's what's happening with your studies today</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-search desktop-only">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search courses, assignments...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Courses in progress</div>
+        <div class="stat-value">6</div>
+        <div class="stat-sub">Ongoing this semester</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Attendance rate</div>
+        <div class="stat-value">85%</div>
+        <div class="stat-sub">Good standing</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">CGPA</div>
+        <div class="stat-value">3.8</div>
+        <div class="stat-sub">Last updated this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Completed tasks</div>
+        <div class="stat-value">12</div>
+        <div class="stat-sub">Across all courses</div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <div class="dashboard-grid">
+      
+      <!-- Left Column -->
+      <div>
+        <!-- Current Courses -->
+        <div class="section-card">
+          <div class="section-header">
+            <h3 class="section-title">Current Courses</h3>
+            <span class="section-link">View all →</span>
+          </div>
+          
+          <div class="course-item">
+            <div class="course-top">
+              <div>
+                <div class="course-title">Advanced Algorithms</div>
+                <div class="course-prof">Prof. Sarah Wilson</div>
+              </div>
+              <div class="course-time">72%</div>
+            </div>
+            <div class="course-progress-bar">
+              <div class="course-progress" style="width:72%"></div>
+            </div>
+          </div>
+
+          <div class="course-item">
+            <div class="course-top">
+              <div>
+                <div class="course-title">Database Systems</div>
+                <div class="course-prof">Prof. Michael Chang</div>
+              </div>
+              <div class="course-time">68%</div>
+            </div>
+            <div class="course-progress-bar">
+              <div class="course-progress" style="width:68%"></div>
+            </div>
+          </div>
+
+          <div class="course-item">
+            <div class="course-top">
+              <div>
+                <div class="course-title">User Interface Design</div>
+                <div class="course-prof">Prof. Tina Flores</div>
+              </div>
+              <div class="course-time">75%</div>
+            </div>
+            <div class="course-progress-bar">
+              <div class="course-progress" style="width:75%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Performance -->
+        <div class="section-card">
+          <div class="section-header">
+            <h3 class="section-title">Academic Performance</h3>
+          </div>
+          <p style="margin:0 0 16px 0;color:var(--muted);font-size:14px;">
+            Your average grades over the last semester
+          </p>
+          <div class="performance-chart">
+            <div class="performance-overlay"></div>
+          </div>
+        </div>
+      </div>
+      
+
+      <!-- Right Column -->
+      <div>
+        <!-- Today's Schedule -->
+        <div class="section-card">
+          <div class="section-header">
+            <h3 class="section-title">Today's Schedule</h3>
+          </div>
+          
+          <div class="schedule-item">
+            <div class="schedule-time">09:00 AM – 10:30 AM</div>
+            <div class="schedule-title">UI Design Workshop</div>
+            <div class="schedule-location">Room 207 · Design Lab</div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="schedule-time">11:00 AM – 12:30 PM</div>
+            <div class="schedule-title">Database Lab</div>
+            <div class="schedule-location">Room 312 · CS Block</div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="schedule-time">02:00 PM – 03:30 PM</div>
+            <div class="schedule-title">Lunch break</div>
+            <div class="schedule-location">Campus cafeteria</div>
+          </div>
+        </div>
+
+        <!-- Assignments Due -->
+        <div class="assignments-card">
+          <div style="position:relative;">
+            <div class="assignments-header">
+              <h3>Assignments Due</h3>
+              <i class="far fa-bell"></i>
+            </div>
+
+            <div class="assignment-item">
+              <div class="assignment-top">
+                <span class="assignment-name">Algorithm analysis report</span>
+                <span class="assignment-badge">High</span>
+              </div>
+              <div class="assignment-meta">Due in 2 days</div>
+              <div class="assignment-actions">
+                <button class="assignment-btn">Submit now</button>
+                <button class="assignment-btn secondary">View details</button>
+              </div>
+            </div>
+
+            <div class="assignment-item">
+              <div class="assignment-top">
+                <span class="assignment-name">UX case study</span>
+              </div>
+              <div class="assignment-meta">Due in 2 days</div>
+              <div class="assignment-actions">
+                <button class="assignment-btn secondary">View details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+
+
+<footer class="site-footer">
+  <div class="footer-container">
+    
+    <div class="footer-brand">
+      <div class="logo-circle">
+        <img src="images/1.png" alt="EduManage Logo">
+      </div>
+      <h2>EduManage</h2>
+      <p>Modern student management system for educational institutions.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Home</h3>
+      <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Event</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Status</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us On :</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-google"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 EduManage. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+ 
+    // 1. Define all elements first
+    const bellIcon = document.querySelector('.notification-bell');
+    const notifyDropdown = document.getElementById('notificationDropdown');
+    const modal = document.getElementById('modalOverlay');
+    const loginBtn = document.querySelector('.login-btn');
+    const headerActions = document.getElementById('headerActions');
+    const openBtn = document.getElementById('regBtn'); // Ensure your 'Register Free' button has id="regBtn"
+  
+    // 2. Logic to Show Header Actions (Bell/Profile) after Login
+    if (loginBtn) {
+      loginBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+        if (openBtn) openBtn.style.display = 'none';
+        headerActions.style.display = 'flex'; 
+      });
+    }
+  
+    // 3. Notification Toggle Logic
+    if (bellIcon) {
+      bellIcon.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation(); // Stops the click from reaching the 'window' listener below
+        notifyDropdown.classList.toggle('show');
+        console.log("Dropdown toggled");
+      });
+    }
+  
+    // 4. Global Click Listener (To close things when clicking away)
+    window.addEventListener('click', function(e) {
+      // Close dropdown if clicking outside of the bell and the menu
+      if (notifyDropdown && notifyDropdown.classList.contains('show')) {
+        if (!notifyDropdown.contains(e.target) && !bellIcon.contains(e.target)) {
+          notifyDropdown.classList.remove('show');
+        }
+      }
+      
+      // Close modal if clicking outside
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+    // 1. Select the elements
+const profileImg = document.querySelector('.header-profile-img');
+const modalOverlay = document.getElementById('modalOverlay');
+const closeModal = document.getElementById('closeModal');
+
+// 2. Add Click Event to Profile Image
+if (profileImg) {
+  profileImg.addEventListener('click', () => {
+    // Show the modal
+    modalOverlay.style.display = 'flex';
+    console.log("Profile clicked - Modal opened");
+  });
+}
+
+// 3. Ensure the close button still works
+if (closeModal) {
+  closeModal.addEventListener('click', () => {
+    modalOverlay.style.display = 'none';
+  });
+}
+
+// 4. Close if clicking outside the modal content
+window.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) {
+    modalOverlay.style.display = 'none';
+  }
+});
+  
+</script>
+</body>
+</html>
